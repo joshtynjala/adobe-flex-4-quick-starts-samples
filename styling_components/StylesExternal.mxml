@@ -1,0 +1,22 @@
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+			   xmlns:s="library://ns.adobe.com/flex/spark" 
+			   xmlns:mx="library://ns.adobe.com/flex/mx"
+			   width="150" height="140">
+	<!-- StylesExternal.mxml -->
+	<s:layout>
+		<s:VerticalLayout paddingTop="10"/>
+	</s:layout>
+	
+	<fx:Style source="styles/external.css"/>
+	
+	<s:BorderContainer styleName="backgroundColor" width="100%" height="100%">
+		<s:layout>
+			<s:VerticalLayout gap="10" horizontalAlign="center" paddingTop="10"/>
+		</s:layout>
+		
+		<s:Label text="Unstyled Text"/>
+		<s:Label text="Styled Text" styleName="fontStyle"/>
+		<s:Button styleName="fontStyle" label="Submit"/>
+	</s:BorderContainer>
+	
+</s:Application>

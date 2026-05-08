@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AddingEffects.mxml -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="170" height="140">
+	<s:layout>
+		<s:VerticalLayout paddingTop="10"
+						  horizontalAlign="center"/>
+	</s:layout>
+    
+    <fx:Declarations>
+        <!-- Define effects -->
+        <mx:Zoom id="zoomIn" duration="500" zoomHeightTo=".9" zoomWidthTo=".9" />
+        <mx:Zoom id="zoomOut" duration="50" zoomHeightTo="1" zoomWidthTo="1" />
+    </fx:Declarations>
+    
+    <s:Panel title="Bouncy Button" width="100%" height="100%">
+		<s:layout>
+			<s:VerticalLayout verticalAlign="middle" horizontalAlign="center"/>
+		</s:layout>
+
+        <!-- Assign effects to target -->
+        <s:Button 
+            id="bouncyButton" label="Click me!" 
+            mouseDownEffect="{zoomIn}" mouseUpEffect="{zoomOut}"/>
+        
+    </s:Panel>
+</s:Application>

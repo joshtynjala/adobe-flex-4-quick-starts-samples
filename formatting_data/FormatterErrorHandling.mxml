@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- FormatterErrorHandling.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="400" height="140">
+
+    <fx:Script>
+        <![CDATA[   
+            private function formatWithError(value:Object):String {
+                var formatted:String = myFormatter.format(value);
+                if (formatted == "") 
+                {
+                    if (myFormatter.error != null ) 
+                    {
+                        if (myFormatter.error == "Invalid value") 
+                        {
+                            formatted = "The value used in the format function";
+                            formatted += " is not a valid value.";
+                        }
+                        else 
+                        {
+                            formatted = "The formatString provided is not";
+                            formatted += " a valid formatString.";                         
+                        }
+                    }
+                }
+                return formatted;
+            }
+        ]]>
+    </fx:Script>
+
+    <fx:Declarations>    
+        <!-- Declare a formatter and specify formatting properties.-->
+        <mx:DateFormatter id="myFormatter" 
+            formatString="MXXXMXMXMXMXM"/>
+    </fx:Declarations>    
+    
+    <!-- User interface -->
+    <s:Panel title="Handling formatter errors">
+        <s:layout>
+            <s:VerticalLayout paddingLeft="10" paddingRight="10"
+                paddingTop="10" paddingBottom="10"/>
+        </s:layout>
+        <!-- Trigger the formatter while populating a string with data.-->
+        <s:Label text="Your order shipped on: {'\r'}{formatWithError('May 23, 2005')}"/>
+    </s:Panel>     
+
+</s:Application> 

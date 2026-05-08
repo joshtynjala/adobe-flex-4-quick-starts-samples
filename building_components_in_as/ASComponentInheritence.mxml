@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ASComponentInheritance.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    xmlns:custom="components.*"
+    width="270" height="170">
+    
+    <fx:Script>
+        <![CDATA[
+            import flash.events.Event;
+
+            private function handleCloseEvent(eventObj:Event):void 
+            {
+                status.text = "You selected: \r" + countries.selectedItem as String;
+            }    
+        ]]>
+    </fx:Script>
+
+    <s:Panel title="Custom component inheritence">
+        <s:layout>
+            <s:VerticalLayout paddingLeft="10" paddingRight="10"
+                paddingTop="10" paddingBottom="10"/>
+        </s:layout>
+        <custom:CountryComboBoxSimpleAS 
+            id="countries" 
+            close="handleCloseEvent(event);"/>
+        <s:Label id="status" 
+            text="Please select a country from the list above." 
+            width="136"/>      
+    </s:Panel>
+</s:Application>

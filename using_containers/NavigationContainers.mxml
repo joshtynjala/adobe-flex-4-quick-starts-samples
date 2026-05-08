@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="550" height="550">
+	<!-- NavigationContainers.mxml -->
+    <s:Panel left="10" top="10" right="10" bottom="10" title="Navigators">
+        <mx:Accordion width="47.5%" height="200" top="36" left="10">
+            <mx:Canvas label="Navigation button 1" width="100%" height="100%">
+                <s:Label x="10" y="10" text="Contents 1"/>
+            </mx:Canvas>
+            <mx:Canvas label="Navigation button 2" width="100%" height="100%">
+                <s:Label x="10" y="10" text="Contents 2"/>
+            </mx:Canvas>
+            <mx:Canvas label="Navigation button 3" width="100%" height="100%">
+                <s:Label x="10" y="10" text="Contents 3"/>
+            </mx:Canvas>
+        </mx:Accordion>
+        
+        <mx:TabNavigator right="10" width="47.5%" height="200" y="36">
+            <mx:Canvas label="Tab 1" width="100%" height="100%">
+                <s:Label x="10" y="10" text="Contents 1"/>
+            </mx:Canvas>
+            <mx:Canvas label="Tab 2" width="100%" height="100%">
+                <s:Label x="10" y="10" text="Contents 2"/>
+            </mx:Canvas>
+            <mx:Canvas label="Tab 3" width="100%" height="100%">
+                <s:Label x="10" y="10" text="Contents 3"/>
+            </mx:Canvas>
+        </mx:TabNavigator>
+
+        <mx:ViewStack 
+            id="myViewStack" 
+            width="47.5%" height="200" right="10" bottom="10"
+            borderColor="#000000" borderStyle="solid">
+            <mx:Canvas label="View 1" width="100%" height="100%">
+                <s:Label x="10" y="10" text="Contents 1"/>
+            </mx:Canvas>
+            <mx:Canvas label="View 2" width="100%" height="100%">
+                <s:Label x="10" y="10" text="Contents 2"/>
+            </mx:Canvas>
+            <mx:Canvas label="View 3" width="100%" height="100%">
+                <s:Label x="10" y="10" text="Contents 3"/>
+            </mx:Canvas>
+        </mx:ViewStack>
+        
+        <!-- Labels for the various controls -->
+        <s:Label x="10" y="275" text="ButtonBar"/>
+        <s:Label x="10" y="10" text="Accordion"/>
+        <s:Label x="263" y="10" text="TabNavigator"/>
+        <s:Label x="276" y="270" text="ViewStack"/>
+        <s:Label x="10" y="337" text="LinkBar"/>
+        <s:Label x="10" y="406" text="TabBar"/>
+
+        <!-- 
+            All these navigators use the same dataProvider,
+            namely, the myViewStack ViewStack instance.
+            Changing the selected view in one will affect
+            all the others also.  
+        -->     
+        <s:ButtonBar x="10" y="291" dataProvider="{myViewStack}" />
+        <mx:LinkBar x="10" y="353" dataProvider="{myViewStack}" />
+        <mx:TabBar x="10" y="422" dataProvider="{myViewStack}" />
+
+    </s:Panel>
+    
+</s:Application>

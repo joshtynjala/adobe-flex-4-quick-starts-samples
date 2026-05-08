@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ASComponentAdvanced.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    xmlns:custom="components.*"
+    width="260" height="200">
+    
+    <s:Panel title="Advanced custom components">
+        <s:layout>
+            <s:VerticalLayout paddingLeft="10" paddingRight="10"
+                paddingTop="10" paddingBottom="10"/>
+        </s:layout>
+        <!-- Set a custom property on a custom component -->
+        <custom:CountryComboBoxAS id="countries"
+            useShortNames="false"/>
+        
+        <!--  Use data binding to display the latest state
+            of the property. -->
+        <s:Label text="useShortNames = {countries.useShortNames}"/>    
+        
+        <s:controlBarContent>
+            <s:Button label="Toggle Display"
+                click="countries.useShortNames = !countries.useShortNames;"/>
+        </s:controlBarContent>
+        <s:controlBarLayout>
+            <s:HorizontalLayout horizontalAlign="right" 
+                paddingTop="3" paddingBottom="3" paddingRight="3"/>
+        </s:controlBarLayout>
+    </s:Panel>
+</s:Application>

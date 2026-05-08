@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GettingStartedActionScript.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+			   xmlns:s="library://ns.adobe.com/flex/spark" 
+			   xmlns:mx="library://ns.adobe.com/flex/mx"
+			   width="300" height="80"
+			   creationComplete="creationCompleteHandler()">
+    <fx:Script>
+        <![CDATA[
+            import spark.components.Button;
+            import mx.events.FlexEvent;
+
+            private var myButton:Button;
+
+            private function creationCompleteHandler():void {
+                // Create a Button instance and set its label 
+                myButton = new Button();
+                myButton.label = "Submit";
+                
+                // Get notified once button component has been created and processed for layout
+                myButton.addEventListener (FlexEvent.CREATION_COMPLETE, buttonCreationCompleteHandler);
+                
+                // Add the Button instance to the DisplayList
+                addElement(myButton);
+            } 
+            
+            private function buttonCreationCompleteHandler ( evt:FlexEvent ):void {
+                // Center the button 
+                myButton.x = parent.width/2 - myButton.width/2;
+                myButton.y = parent.height/2 - myButton.height/2;
+            }
+        ]]>
+    </fx:Script>
+</s:Application>

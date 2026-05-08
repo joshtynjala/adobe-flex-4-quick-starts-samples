@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- LayoutConstraintsBottomRight.mxml -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx"
+	width="200"
+	height="150">
+	<s:layout>
+		<s:VerticalLayout paddingTop="20"
+						  horizontalAlign="center"/>
+	</s:layout>
+    
+    <s:Panel 
+        title="My Application"
+        width="200" height="130">
+        <s:Button id="myButton" 
+            label="A button" 
+            bottom="10" 
+            right="10" 
+        />
+    </s:Panel>
+</s:Application>

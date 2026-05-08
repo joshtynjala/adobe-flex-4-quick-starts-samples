@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- using_data_providers/DataProviderModifyingAndEvents.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="525" height="530">
+	<s:layout>
+		<s:VerticalLayout/>
+	</s:layout>
+		
+	<fx:Declarations>
+		<!-- The ArrayCollection used by the DataGrid and ComboBox. -->
+		<s:ArrayCollection id="ac"
+				collectionChange="collectionEventHandler(event)">
+				<fx:Object first="Matt" last="Matthews" email="matt@myco.com"/>
+				<fx:Object first="Sue" last="Sanderson" email="sue@myco.com"/>
+				<fx:Object first="Harry" last="Harrison" email="harry@myco.com"/>
+		</s:ArrayCollection>	
+	</fx:Declarations>
+
+    <fx:Script>
+        <![CDATA[            
+            import mx.events.*;
+            import mx.collections.*;
+            
+            /* Add event information to a log (displayed in the TextArea). */
+            public function collectionEventHandler(event:CollectionEvent):void {
+                switch(event.kind) {
+                    case CollectionEventKind.ADD:
+                        addLog("Item "+ event.location + " added");
+                        break;
+                    case CollectionEventKind.REMOVE:
+                        addLog("Item "+ event.location + " removed");
+                        break;
+                    case CollectionEventKind.REPLACE:
+                        addLog("Item "+ event.location + " Replaced");
+                        break;
+                    case CollectionEventKind.UPDATE:
+                        addLog("Item updated");
+                        break;
+                }
+            }
+            /* Helper function for adding information to the log. */
+            public function addLog(str:String):void {
+                log.text += str + "\n";
+            }
+            
+            /* Add a person to the ArrayCollection. */
+            public function addPerson():void {
+                ac.addItem({first:firstInput.text, last:lastInput.text,
+                        email:emailInput.text});
+                clearInputs();
+            }
+            
+            /* Remove a person from the ArrayCollection. */
+            public function removePerson():void {
+                /* Make sure an item is selected. */
+                if (dg.selectedIndex >= 0) {
+                    ac.removeItemAt(dg.selectedIndex);
+                }
+            }
+            
+            /* Update an existing person in the ArrayCollection. */
+            public function updatePerson():void {
+                /* Make sure an item is selected. */
+                if (dg.selectedItem !== null) {
+                    ac.setItemAt({first:firstInput.text, last:lastInput.text,
+                        email:emailInput.text}, dg.selectedIndex);
+                }
+            }
+            
+            /* The change event listener for the DataGrid.
+               Clears the text input controls and updates them with the contents
+               of the selected item. */
+            public function dgChangeHandler():void {
+                clearInputs();
+                firstInput.text = dg.selectedItem.first;
+                lastInput.text = dg.selectedItem.last;
+                emailInput.text = dg.selectedItem.email;
+            }
+            
+            /* Clear the text from the input controls. */
+            public function clearInputs():void {
+                firstInput.text = "";
+                lastInput.text = "";
+                emailInput.text = "";
+            }        
+        ]]>
+    </fx:Script>
+    
+    <s:Panel title="Master-Detail View" width="100%">
+		<s:layout>
+			<s:VerticalLayout/>
+		</s:layout>
+        
+        <mx:DataGrid width="100%" id="dg" dataProvider="{ac}"
+                change="dgChangeHandler()">
+            <mx:columns>
+                <mx:DataGridColumn dataField="first" headerText="First Name"/>
+                <mx:DataGridColumn dataField="last" headerText="Last Name"/>
+                <mx:DataGridColumn dataField="email" headerText="Email"/> 
+            </mx:columns>
+        </mx:DataGrid>
+        
+        <!-- Form for data to add or change in the ArrayCollection. -->
+        <mx:Form label="test" width="100%">
+           <mx:FormItem label="First Name" width="100%">
+                <s:TextInput id="firstInput" width="100%"/>
+           </mx:FormItem>
+           <mx:FormItem label="Last Name" width="100%">
+                <s:TextInput id="lastInput" width="100%"/>
+           </mx:FormItem>
+           <mx:FormItem label="Email" width="100%">
+                <s:TextInput id="emailInput" width="100%"/>
+           </mx:FormItem>
+        </mx:Form>
+    
+        <s:HGroup horizontalAlign="center">
+            <!-- Buttons to initiate operations on the collection. -->
+            <s:Button label="Add New" click="addPerson()"/>
+            <s:Button label="Update Selected" click="updatePerson()"/>
+            <s:Button label="Remove Selected" click="removePerson()"/>
+            <!-- Clear the text input fields. -->
+            <s:Button label="Clear" click="clearInputs()"/>
+        </s:HGroup>
+    </s:Panel>
+
+    <!-- The application displays event information here -->
+    <s:Panel title="Change log" width="100%" height="125">     
+        <s:TextArea id="log" width="100%" height="100%"/>
+    </s:Panel>    
+
+</s:Application>

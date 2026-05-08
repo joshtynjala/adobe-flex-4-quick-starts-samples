@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Layoutcontainers.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+			   xmlns:s="library://ns.adobe.com/flex/spark" 
+			   xmlns:mx="library://ns.adobe.com/flex/mx"
+			   width="525" height="400">
+	<s:layout>
+		<s:VerticalLayout
+			paddingBottom="10" paddingLeft="10" 
+			paddingRight="10" paddingTop="10" 
+			horizontalAlign="center"/>
+	</s:layout>
+	
+	<s:controlBarContent>
+		<s:Label text="ApplicationControlBar" fontFamily="Verdana" 
+				 fontWeight="bold" fontSize="12"/>
+		<mx:Spacer width="100%"/>
+		<s:Button label="Log out"/>
+	</s:controlBarContent>
+	<s:Panel title="Panel" width="90%" height="90%">
+		<s:layout>
+			<s:HorizontalLayout paddingBottom="10" paddingLeft="10" 
+								paddingRight="10" paddingTop="10"/>
+		</s:layout>
+		<s:controlBarContent>
+			<s:Label text="ControlBar in Panel" fontWeight="bold"/>
+			<mx:Spacer width="100%"/>
+			<s:Button label="Previous"/>
+			<s:Button label="Finish"/>
+		</s:controlBarContent>
+		<mx:HDividedBox width="100%" height="100%">
+			<s:BorderContainer width="100%" height="100%" borderStyle="solid" >
+				<s:layout>
+					<s:VerticalLayout paddingBottom="5" paddingLeft="5" 
+									  paddingRight="5" paddingTop="5" 
+									  clipAndEnableScrolling="true"/>
+				</s:layout>
+				<s:Label text="BorderContainer" fontWeight="bold"/>
+				
+				<mx:Form>
+					<mx:FormHeading label="First form" />
+					<mx:FormItem label="Name">
+						<s:TextInput width="100%" />
+					</mx:FormItem>
+				</mx:Form>
+				
+			</s:BorderContainer>
+			<s:BorderContainer width="100%" height="100%" borderStyle="solid">
+				<s:layout>
+					<s:VerticalLayout paddingBottom="5" paddingLeft="5" 
+									  paddingRight="5" paddingTop="5"
+									  clipAndEnableScrolling="true"/>
+				</s:layout>
+				<s:Label text="BorderContainer" fontWeight="bold"/>
+				
+				<mx:Form>
+					<mx:FormHeading label="Second form" />
+					<mx:FormItem label="Name">
+						<s:TextInput width="100%" />
+					</mx:FormItem>
+					
+					<mx:FormItem label="Email">
+						<s:TextInput width="100%" />
+					</mx:FormItem>
+				</mx:Form>
+				
+			</s:BorderContainer>
+			
+		</mx:HDividedBox>
+	</s:Panel>
+</s:Application>

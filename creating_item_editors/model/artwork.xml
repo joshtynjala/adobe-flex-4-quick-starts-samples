@@ -1,0 +1,23 @@
+<artwork>
+    <piece>
+        <name>The Wall</name>
+        <image>assets/artwork1.jpg</image>
+        <price>250</price>
+        <quantity>5</quantity>
+    </piece>
+    
+    <piece>
+        <name>Blue Flake</name>
+        <image>assets/artwork5.jpg</image>
+        <price>400</price> 
+        <quantity>2</quantity>
+    </piece>
+    
+    <piece>
+        <name>Butterfly</name>
+        <image>assets/artwork6.jpg</image>
+        <price>375</price>
+        <quantity>17</quantity>
+    </piece>
+    
+</artwork>

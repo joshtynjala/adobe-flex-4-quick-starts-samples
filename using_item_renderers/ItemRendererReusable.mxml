@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ItemRendererReusable.mxml -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="525" height="525">
+    <s:layout>
+        <s:VerticalLayout/>
+    </s:layout>
+    
+    <fx:Declarations>
+        <fx:Model id="artwork" source="model/artwork.xml"/>
+        
+        <!-- Reusable inline item renderers -->
+        <fx:Component id="ImageRenderer">
+            <mx:VBox width="100%" height="140">
+                <mx:Image source="{data.image}"/>
+                <s:Label text="{data.image}"/>
+            </mx:VBox>
+        </fx:Component>
+        
+        <fx:Component id="NumericStepRenderer">
+            <mx:VBox horizontalAlign="center" verticalAlign="middle">
+                <mx:NumericStepper 
+                    maximum="{data.quantity}"/>
+            </mx:VBox>
+        </fx:Component>
+    </fx:Declarations>
+        
+    <mx:DataGrid rowCount="3" variableRowHeight="true" dataProvider="{artwork.piece}">
+
+        <mx:columns>
+            <mx:DataGridColumn 
+                dataField="image" headerText="Image" width="150"
+                itemRenderer="{ImageRenderer}"
+            />
+            <mx:DataGridColumn headerText="Name" dataField="name"/>
+            <mx:DataGridColumn headerText="Price" dataField="price"/>           
+            <mx:DataGridColumn 
+                headerText="Quantity" dataField="quantity"
+                itemRenderer="{NumericStepRenderer}"
+            >
+            </mx:DataGridColumn>
+        </mx:columns>
+        
+    </mx:DataGrid>
+    
+    <mx:LinkButton
+        textAlign="center"
+        label="Photos (c) 2006 geishaboy500 (CC Attribution License)" 
+        click="{navigateToURL(new URLRequest('http://www.flickr.com/photos/geishaboy500/'));}"
+    />
+    
+    <fx:Script>
+        <![CDATA[
+            import flash.net.navigateToURL;
+        ]]>
+    </fx:Script>
+    
+</s:Application>

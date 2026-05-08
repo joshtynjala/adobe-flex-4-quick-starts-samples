@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="340" height="250">
+	<!-- DefiningStateTransitions -->
+	<s:layout>
+		<s:VerticalLayout paddingTop="20"
+						  horizontalAlign="center"/>
+	</s:layout>
+	
+	<fx:Declarations>
+		<!-- Place non-visual elememnts in a Declarations tag
+		
+		The Bounce class implements easing functionality, simulating
+		gravity pulling on and bouncing the target object.
+		
+		The BlurFilter class lets you soften the details of an image.
+		
+		These effects are applied below in the Transition class for a view state.
+		-->
+		<s:Bounce id="bounce"/>
+		<s:BlurFilter id="blur"/>
+	</fx:Declarations>
+
+	<s:states>
+		<s:State name="LoginState"/>
+		<s:State name="RegisterState"/>
+	</s:states>
+	
+	<!-- 
+		Use the transitions property (array) of 
+		the Application class to store your transitions. 
+	-->
+	<s:transitions>
+		
+		<!-- The Transition class defines a set of effects 
+		     that play in response to a change of view state. -->
+		<mx:Transition>
+			<!-- Parallel effects execute in unison -->
+			<s:Parallel>
+				<!-- Resize effect uses Bounce, defined in Declarations -->
+				<s:Resize duration="500" easer="{bounce}" target="{loginPanel}"/>
+				
+				<!-- AnimateFilter effect uses BlurFilter, defined in Declarations -->
+				<s:AnimateFilter target="{confirm}" bitmapFilter="{blur}" duration="200"
+								 repeatCount="2" repeatBehavior="reverse">
+					<s:SimpleMotionPath property="blurY" valueFrom="1" valueTo="20"/>
+				</s:AnimateFilter>
+			</s:Parallel>
+		</mx:Transition>
+	</s:transitions>
+	
+	<fx:Script>
+		<![CDATA[
+			// Import effects and filters
+			// even if you are only going to use them in MXML
+			import mx.effects.easing.Bounce;
+			import spark.filters.BlurFilter;		
+		]]>
+	</fx:Script>
+	<s:Panel title.LoginState="Login"
+			 title.RegisterState="Register" id="loginPanel">
+		<s:VGroup id="loginForm" left="10" top="10" bottom="10" width="250">
+			<s:Group>
+				<s:Label text="Username:" baseline="15"/>
+				<s:TextInput x="80" baseline="15"/>
+			</s:Group>
+			<s:Group>
+				<s:Label text="Password" baseline="15"/>
+				<s:TextInput x="80" baseline="15"/>
+			</s:Group>
+			<s:Group includeIn="RegisterState" id="confirm">
+				<s:Label text="Confirm:" baseline="15"/>
+				<s:TextInput x="80" baseline="15"/>
+			</s:Group>
+		</s:VGroup>
+		
+		<!-- Using VGroup instead of Form because of SDK-25628 bug
+		<mx:Form id="loginForm">
+		<mx:FormItem label="Username:">
+		<s:TextInput/>
+		</mx:FormItem>
+		<mx:FormItem label="Password:">
+		<s:TextInput/>
+		</mx:FormItem>
+		<mx:FormItem includeIn="RegisterState" label="Confirm:" id="confirm">
+		<s:TextInput/>
+		</mx:FormItem>
+		</mx:Form>-->
+		
+		<s:controlBarContent>
+			<mx:LinkButton label="Need to Register?" includeIn="LoginState" click="currentState='RegisterState'" id="registerLink" />
+			<mx:LinkButton label="Return to Login" includeIn="RegisterState" click="currentState='LoginState'"/>
+			<mx:Spacer width="100%"/>
+			<s:Button label="Login" id="registerBtn" includeIn="RegisterState"/>
+			<s:Button label="Register" id="loginButton" includeIn="LoginState"/>
+		</s:controlBarContent>
+			
+	</s:Panel>
+	
+</s:Application>

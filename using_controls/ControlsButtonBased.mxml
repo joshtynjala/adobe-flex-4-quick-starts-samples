@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ControlsButtonBased.mxml -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="460" height="400">
+    <fx:Script>
+        <![CDATA[
+            import flash.events.MouseEvent;
+            import mx.controls.Alert;
+            
+            private const NL:String = "\r";
+            
+            private function submitButtonClickHandler (event:MouseEvent):void
+            {
+                var userDetails:String = "You submitted the following details:" + NL + NL;
+                userDetails += "Name: " + userName.text + NL;
+                userDetails += "Email: " + userEmail.text + NL;
+                userDetails += "Hide email? " + (hideEmail.selected ? "Yes" : "No") + NL + NL;
+                userDetails += "Comment:" + NL + NL + userComment.text;
+                
+                Alert.show (userDetails);   
+            }
+            
+            private function emailButtonClickHandler (event:MouseEvent):void
+            {
+                var msg:String = "You can use the navigateToURL() method to open a URL"
+                msg += " using a call similar to the following:\r\r";
+                msg += "navigateToURL (new URLRequest ('mailto:comments@somewhere.com'));";
+                
+                Alert.show (msg);
+            }
+                    
+        ]]>
+    </fx:Script>
+    
+    <s:Panel 
+        title="Leave a comment" 
+        left="10" top="10" right="10" bottom="10">
+		<s:controlBarContent>
+			<mx:Spacer width="100%"/>
+			<s:Button id="submitButton" label="Submit" 
+					  click="submitButtonClickHandler(event);"/>
+			<mx:Spacer width="100%"/>
+		</s:controlBarContent>
+
+        <s:Label 
+            text="Fill out this form to leave us a comment:" 
+            width="250" x="10" y="10" fontWeight="bold"/>          
+        <s:Label text="Name:"  x="10" y="38"/>
+        <s:TextInput id="userName" y="36" right="10" left="90"/>
+        <s:Label text="Email:"  x="10" y="68"/>
+        <s:TextInput id="userEmail" y="66" right="10" left="90"/>
+        <s:Label text="Comment:"  x="10" y="129"/>
+        <s:TextArea id="userComment" editable="true" 
+					left="10" right="10" height="109" bottom="40"/>
+        
+        <s:CheckBox 
+            id="hideEmail" 
+            y="103" left="90"
+            label="Hide my email address" 
+            selected="true"/>
+        
+        <mx:LinkButton 
+            id="emailButton" 
+            y="272" horizontalCenter="0"
+            label="Having trouble? Email us!"
+			fontWeight="bold"
+            click="emailButtonClickHandler(event);"/>
+
+    </s:Panel>
+</s:Application>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DragAndDropSimple.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="365" height="225" 
+    creationComplete="creationCompleteHandler();">
+
+    <fx:Script>
+        <![CDATA[
+                import mx.collections.ArrayList;
+            
+                private function creationCompleteHandler():void {
+                    srclist.dataProvider = new ArrayList(['Reading', 'Skating', 'Movies']);
+                    destlist.dataProvider = new ArrayList([]);
+                }
+        ]]>
+    </fx:Script>
+
+    <s:Panel title="Select activities">
+        <s:layout>
+            <s:HorizontalLayout
+                paddingTop="5" paddingBottom="5"
+                paddingLeft="5" paddingRight="5"/>
+        </s:layout>
+        <s:VGroup width="50%">
+            <s:Label text="Available activities"/>
+            <!-- Drag initiator -->
+            <s:List 
+                id="srclist" width="100%" height="100" 
+                allowMultipleSelection="true"                
+                dragEnabled="true"/>
+        </s:VGroup>
+
+        <s:VGroup width="50%">
+            <s:Label text="Activities I enjoy"/>
+            <!-- Drop target -->
+            <s:List  
+                id="destlist" width="100%" height="100" 
+                dropEnabled="true"/>
+        </s:VGroup>
+    </s:Panel>
+</s:Application>

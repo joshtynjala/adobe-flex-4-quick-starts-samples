@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ItemRendererComponent.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="525" height="525">
+    <s:layout>
+        <s:VerticalLayout/>
+    </s:layout>
+    
+    <fx:Declarations>
+        <fx:Model id="artwork" source="model/artwork.xml"/>
+    </fx:Declarations>
+
+    <mx:DataGrid 
+        rowCount="3" variableRowHeight="true" 
+        dataProvider="{artwork.piece}"
+        editable="true">
+        <mx:columns>
+            
+            <!-- Use the ImageRenderer custom component as an item renderer -->
+            <mx:DataGridColumn 
+                dataField="image" headerText="Image" width="150"
+                itemRenderer="ImageRenderer"
+                editable="false"/>
+            
+            <mx:DataGridColumn headerText="Name" dataField="name"/>
+            <mx:DataGridColumn headerText="Price" dataField="price"/>           
+
+            <!-- 
+                Use the NumericStepEditor custom component 
+                as an item editor. 
+            -->
+            <mx:DataGridColumn 
+                headerText="Quantity" 
+                dataField="quantity"
+                itemEditor="NumericStepEditor"
+                editorDataField="newQuantity">
+            </mx:DataGridColumn>
+        
+        </mx:columns>
+    </mx:DataGrid>
+    
+    <mx:LinkButton
+        textAlign="center"
+        label="Photos (c) 2006 geishaboy500 (CC Attribution License)" 
+        click="{navigateToURL(new URLRequest('http://www.flickr.com/photos/geishaboy500/'));}"/>
+    
+    <fx:Script>
+        <![CDATA[
+            import flash.net.navigateToURL;
+        ]]>
+    </fx:Script>
+</s:Application>

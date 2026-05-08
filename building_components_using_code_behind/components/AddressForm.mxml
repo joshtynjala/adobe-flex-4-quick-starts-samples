@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AddressForm.mxml -->
+<custom:AddressFormClass xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx"
+    xmlns:custom="components.*">
+    
+    <mx:FormItem label="Name">
+        <mx:TextInput id="nameInput"/>
+    </mx:FormItem>
+    
+    <mx:FormItem label="Street">
+        <mx:TextInput id="street"/>
+    </mx:FormItem>
+    
+    <mx:FormItem label="City"> 
+        <mx:TextInput id="city"/>
+    </mx:FormItem>
+    
+    <mx:FormItem label="State/County"> 
+        <mx:TextInput id="state"/>
+    </mx:FormItem>
+    
+    <mx:FormItem label="Country"> 
+        <custom:CountryComboBoxSimpleMXML id="country"/>
+    </mx:FormItem>
+    
+    <mx:Button id="submitButton"
+        label="Submit"/>
+</custom:AddressFormClass>	

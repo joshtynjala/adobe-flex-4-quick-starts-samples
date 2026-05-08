@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EmbeddingImagesScale9.mxml -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="400" height="480">
+
+    <s:layout>
+        <s:VerticalLayout horizontalAlign="center"/>
+    </s:layout>
+
+    <fx:Script>
+        <![CDATA[
+            [Embed(
+                source="assets/fancy_border.png", 
+                scaleGridTop="55", scaleGridBottom="137", 
+                scaleGridLeft="57", scaleGridRight="266"
+            )]
+            
+            [Bindable]
+            public var FancyBorderImage:Class;
+        ]]>
+    </fx:Script>
+
+    <mx:Image source="{FancyBorderImage}" width="146" height="82"/>
+    <mx:Image source="{FancyBorderImage}" width="266" height="150"/>
+    <mx:Image source="{FancyBorderImage}" width="325" height="183"/>
+
+</s:Application>

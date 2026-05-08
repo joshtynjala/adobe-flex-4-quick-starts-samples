@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DataModelsModelTag.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="360" height="240">
+    
+    <fx:Declarations>
+        <!-- This model holds information on a single employee -->
+        <fx:Model id="modelEmployee">
+            <employee>
+                <name>
+                    <first>{employeeName.text.substring(0, employeeName.text.indexOf(" "))}</first>
+                    <last>{employeeName.text.substring(employeeName.text.indexOf(" ")+1)}</last>
+                </name>
+                <department>{employeeDepartment.selectedItem}</department>
+                <email>{employeeEmail.text}</email>
+            </employee>
+        </fx:Model>
+    </fx:Declarations>
+
+    <!-- Script to process the addition of a new employee -->
+    <fx:Script>
+        <![CDATA[
+            import mx.controls.Alert;
+            private function addEmployee(event:MouseEvent):void {
+                var message:String = "Name: ";
+                message += modelEmployee.name.first + " " + modelEmployee.name.last + "\r";
+                message += "Department: " + modelEmployee.department + "\r";
+                message += "Email: " + modelEmployee.email;
+                
+                Alert.show(message, "New employee added!"); 
+            }
+        ]]>
+    </fx:Script>
+
+    <!-- User Interface -->
+    <s:Panel title="New employee details">
+        <mx:Form>
+            <mx:FormItem label="Name:">
+                <s:TextInput id="employeeName"/>
+            </mx:FormItem>
+            <mx:FormItem label="Department:" width="100%">
+                <s:ComboBox id="employeeDepartment">
+                    <s:dataProvider>
+                        <s:ArrayList>
+                            <fx:String>Administration</fx:String>
+                            <fx:String>CEO's Office</fx:String>
+                            <fx:String>Development</fx:String>
+                            <fx:String>Finance</fx:String>
+                            <fx:String>IT</fx:String>
+                            <fx:String>Support</fx:String>
+                        </s:ArrayList>
+                    </s:dataProvider>
+                </s:ComboBox>
+            </mx:FormItem>
+            <mx:FormItem label="Email:">
+                <s:TextInput id="employeeEmail"/>
+            </mx:FormItem>
+        </mx:Form>
+        <s:controlBarContent>
+            <s:Button label="Add employee" click="addEmployee(event);"/>
+        </s:controlBarContent>
+    </s:Panel>
+    
+</s:Application>

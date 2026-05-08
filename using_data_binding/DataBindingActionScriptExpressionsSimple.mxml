@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DataBindingActionScriptExpressionsSimple.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="420" height="350">
+
+    <fx:Declarations>
+        <fx:Model id="myModel">
+            <myModel>
+                <!-- Perform simple property binding. -->
+                <a>{nameInput.text}</a>
+                <!-- Perform string concatenation. -->
+                <b>This is {nameInput.text}</b>
+                <!-- Perform a calculation. -->
+                <c>{(Number(numberInput.text) as Number) * 6 / 7}</c>
+                <!-- Perform a conditional operation using a ternary operator;
+                the person object contains a Boolean variable called isMale. -->
+                <d>{(isMale.selected) ? "Mr." : "Ms."} {nameInput.text}</d> 
+            </myModel>
+        </fx:Model>
+    </fx:Declarations>
+
+    <s:Panel width="100%" height="100%"
+        title="Binding expressions">
+        <s:layout>
+            <s:VerticalLayout paddingLeft="10" paddingRight="10"
+                paddingTop="10" paddingBottom="10"/>
+        </s:layout>
+        <mx:Form>
+            <mx:FormItem label="Last Name:">
+                <s:TextInput id="nameInput"/>
+            </mx:FormItem>          
+            <mx:FormItem label="Select sex:">
+                <s:RadioButton 
+                    id="isMale" 
+                    label="Male" 
+                    groupName="gender"
+                    selected="true"/>
+                <s:RadioButton 
+                    id="isFemale" 
+                    label="Female" 
+                    groupName="gender"/>
+            </mx:FormItem>
+            <mx:FormItem label="Enter a number:">
+                <s:TextInput id="numberInput" text="0"/>
+            </mx:FormItem>          
+        </mx:Form>
+        
+        <s:Label text="{'Simple binding: '+myModel.a}"/>
+        <s:Label text="{'String concatenation: '+myModel.b}"/>
+        <s:Label text="{'Calculation: '+numberInput.text+' * 6 / 7 = '+myModel.c}"/>        
+        <s:Label text="{'Conditional: '+myModel.d}"/>
+    </s:Panel> 
+</s:Application>

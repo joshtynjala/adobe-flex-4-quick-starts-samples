@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CursorDefaultBusy -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="340" height="250">
+	<s:layout>
+		<s:VerticalLayout paddingTop="20"
+						  horizontalAlign="center"/>
+	</s:layout>
+	
+	<!-- Define the view states -->
+	<!-- The LoginState is the default state -->
+	<s:states>
+		<s:State name="LoginState"/>
+		<s:State name="RegisterState"/>
+	</s:states>
+	
+	<!-- Define titles for each state of the Panel -->
+	<s:Panel title.LoginState="Login"
+			 title.RegisterState="Register" id="loginPanel">
+		<s:VGroup id="loginForm" left="10" top="10" bottom="10" width="250">
+			<s:Group>
+				<s:Label text="Username:" baseline="15"/>
+				<s:TextInput x="80" baseline="15"/>
+			</s:Group>
+			
+			<s:Group>
+				<s:Label text="Password" baseline="15"/>
+				<s:TextInput x="80" baseline="15"/>
+			</s:Group>
+
+			<!-- Confirm FormItem is only in the RestigerState -->
+			<s:Group includeIn="RegisterState" id="confirm">
+				<s:Label text="Confirm:" baseline="15"/>
+				<s:TextInput x="80" baseline="15"/>
+			</s:Group>
+		</s:VGroup>
+<!--  Using VGroup instead of Form because of SDK-25628 bug
+		<mx:Form id="loginForm">
+			<mx:FormItem label="Username:">
+				<s:TextInput/>
+			</mx:FormItem>
+			<mx:FormItem label="Password:">
+				<s:TextInput/>
+			</mx:FormItem>
+			<mx:FormItem includeIn="RegisterState" label="Confirm:">
+				<s:TextInput/>
+			</mx:FormItem>
+		</mx:Form>
+-->		
+		<s:controlBarContent>
+			<!-- Labels for the Buttons change, depending on the state -->
+			<mx:LinkButton label="Need to Register?" includeIn="LoginState" click="currentState='RegisterState'" id="registerLink" />
+			<mx:LinkButton label="Return to Login" includeIn="RegisterState" click="currentState='LoginState'"/>
+			<mx:Spacer width="100%"/>
+			<s:Button label="Login" id="registerBtn" includeIn="RegisterState"/>
+			<s:Button label="Register" id="loginButton" includeIn="LoginState"/>
+		</s:controlBarContent>
+		
+	</s:Panel>
+	
+</s:Application>

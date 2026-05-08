@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XMLDataByReference.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="500" height="400"    
+    initialize="createXML();">
+    
+    <fx:Script>
+        <![CDATA[
+            [Bindable]
+            public var xml:XML
+                        
+            private function createXML():void {
+                try 
+                {
+                    // Create the XML object using the values provided
+                    // by the user for the tag name, attribute name,
+                    // attribute value and the tag's contents. 
+                    xml = 
+                        <{tagName.text} 
+                            {attributeName.text}={attributeValue.text}
+                        >
+                            {content.text}
+                        </{tagName.text}>;
+                }
+                catch (e:TypeError)
+                {
+                    // Type error encountered while trying to create the
+                    // XML object. The form must not be valid. Inform 
+                    // the user.
+                    xml = <note>Fill the form to see the tag here.</note>;
+                }
+            }
+        ]]>
+    </fx:Script>
+    
+    <!-- User interface -->
+    <s:Panel title="Passing XML data by reference">
+        <s:layout>
+            <s:HorizontalLayout/>
+        </s:layout>
+
+        <mx:Form>
+            <mx:FormItem label="Tag name:">
+                <s:TextInput id="tagName" change="createXML();"/>              
+            </mx:FormItem>
+            <mx:FormItem label="Attribute name:">
+                <s:TextInput id="attributeName" change="createXML();"/>
+            </mx:FormItem>
+            <mx:FormItem label="Attribute value:">
+                <s:TextInput id="attributeValue" change="createXML();"/>               
+            </mx:FormItem>
+            <mx:FormItem label="Tag content:">
+                <s:TextInput id="content" change="createXML();"/>              
+            </mx:FormItem>
+            
+            <mx:HRule width="100%"/>
+            
+            <!-- Display the resulting XML -->
+            <s:TextArea editable="false" 
+                width="300" height="50"
+                text="{xml.toXMLString()}"/>
+        </mx:Form>
+    </s:Panel>
+</s:Application>

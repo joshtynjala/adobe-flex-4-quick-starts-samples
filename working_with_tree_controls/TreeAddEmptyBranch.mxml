@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- working_with_tree_controls/TreeAddEmptyBranch.mxml -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx">
+
+	<s:layout>
+		<s:VerticalLayout/>
+	</s:layout>
+
+    <fx:Script>
+        <![CDATA[
+            [Bindable]
+            private var dataX:XML =
+                <item label="Top">
+                <item label="Child One"/>
+                <item label="Child Two" />
+            </item>;
+        
+            [Bindable]
+            private var dataObj:Object = 
+                [{label:"Top", children: [{label:"Child One"}, {label: "Child Two"}]}];
+        
+            /* Adding a branch by going through the Tree's dataProvider. This is 
+               the preferred method.
+               Toggling the isBranch attribute to true causes DefaultDataDescriptor.isBranch()
+               to return true and the Tree treats the node as a branch. */
+            private function addEmptyBranchDP():void {
+                var newNode:XML = <item label='Middle' isBranch="true"></item>;
+                xmlBound2Tree.dataProvider.addItemAt(newNode, 1);
+            }
+        
+            /* For an object graph, the key point is that the children property needs to be defined,
+               even if it is empty. This causes isBranch() to return true and the Tree treats the new 
+               node as a branch. */
+            private function addEmptyBranchDP2():void {
+                var newObj:Object = {label:"Middle", children:[]};
+                objGraphBound2Tree.dataProvider.addItemAt(newObj, 1);
+            }
+        
+            /* Adding a branch by going through the Tree's dataDescriptor. */
+            private function addEmptyBranchDD():void {
+                var newNode:XML = <item label='Child 4' isBranch="true"></item>;
+                xmlBound2Tree.dataDescriptor.addChildAt(dataX, newNode, 2, dataX);
+            }
+          ]]>
+    </fx:Script>
+
+    <s:Label text="Tree with XML data"/>
+    <mx:Tree id="xmlBound2Tree" dataProvider="{dataX}" labelField="@label" showRoot="true" width="200"/>
+    <s:Button label="Add Empty Branch through the dataProvider" click="addEmptyBranchDP();"/>
+    <s:Button label="Add Empty Branch through the dataDescriptor" click="addEmptyBranchDD();"/>
+    
+    <mx:Spacer height="10"/>
+    
+    <s:Label text="Tree with object data"/>
+    <mx:Tree id="objGraphBound2Tree" dataProvider="{dataObj}" width="200"/>
+    <s:Button label="Add Empty Branch through the dataProvider" click="addEmptyBranchDP2();"/>    
+</s:Application>

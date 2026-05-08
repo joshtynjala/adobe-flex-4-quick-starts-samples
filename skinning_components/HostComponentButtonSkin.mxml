@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?> 
+<!-- skinning_components\HostComponentButtonSkin.mxml --> 
+<s:Skin 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    minWidth="21" minHeight="21"> 
+    
+    <fx:Metadata> 
+        [HostComponent("spark.components.Button")] 
+    </fx:Metadata> 
+    
+    <!-- Specify one state for each SkinState metadata in the host component's class --> 
+    <s:states> 
+        <s:State name="up"/> 
+        <s:State name="over"/> 
+        <s:State name="down"/> 
+        <s:State name="disabled"/> 
+    </s:states> 
+ 
+    <s:Rect left="0" right="0" top="0" bottom="0" width="69" height="20" radiusX="2" radiusY="2"> 
+        <s:stroke> 
+            <s:SolidColorStroke color="0x000000" weight="1"/> 
+        </s:stroke> 
+    </s:Rect> 
+    
+    <s:Label id="labelDisplay" 
+		fontSize="{hostComponent.getStyle('fontSize')}" 
+		fontSize.over="{hostComponent.getStyle('fontSize') + 10}" 
+		fontSize.down="{hostComponent.getStyle('fontSize') + 10}" 
+        alpha.up="1" 
+        alpha.down=".1" 
+        alpha.over=".25" 
+    	fontWeight="bold"
+        horizontalCenter="0" verticalCenter="4" 
+        left="10" right="10" top="2" bottom="2"> 
+    </s:Label> 
+</s:Skin>

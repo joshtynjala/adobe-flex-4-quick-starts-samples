@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ItemEditorDropIn.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="470" height="340">
+    <s:layout>
+        <s:VerticalLayout/>
+    </s:layout>
+    
+    <fx:Declarations>
+        <fx:Model id="artwork" source="model/artwork.xml"/>
+    </fx:Declarations>
+    
+    <mx:DataGrid 
+        id="artGrid"
+        rowCount="10" variableRowHeight="true" 
+        dataProvider="{artwork.piece}"
+        editable="true">
+        <mx:columns>
+        
+            <!-- Drop-in item renderer: Image control -->
+            <mx:DataGridColumn 
+                dataField="image" headerText="Image" 
+                itemRenderer="mx.controls.Image"/>
+            
+            <mx:DataGridColumn headerText="Name" dataField="name"/>
+            <mx:DataGridColumn headerText="Price" dataField="price"/>
+            
+            <!-- Drop-in item editor: NumericStepper control -->
+            <mx:DataGridColumn
+                headerText="Quantity" 
+                dataField="quantity"
+                itemEditor="mx.controls.NumericStepper"
+                editorDataField="value" 
+                editorXOffset="22"
+                editorYOffset="25"
+                editorWidthOffset="-40"
+                editorHeightOffset="-50"/>
+
+        </mx:columns>
+    </mx:DataGrid>
+    
+    <mx:LinkButton
+        textAlign="center"
+        label="Photos (c) 2006 geishaboy500 (CC Attribution License)" 
+        click="{navigateToURL(new URLRequest(&apos;http://www.flickr.com/photos/geishaboy500/&apos;));}"/>
+    
+    <fx:Script>
+        <![CDATA[
+            import flash.net.navigateToURL;
+        ]]>
+    </fx:Script>
+    
+</s:Application>

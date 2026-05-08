@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- components/AddressFormAlert.mxml -->
+<mx:Form xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx"
+    xmlns:custom="components.*">
+
+    <fx:Script>
+        <![CDATA[
+            import mx.controls.Alert;
+            
+            protected function submitButton_clickHandler(event:MouseEvent):void
+            {
+                // Compose a string to display the contents of the value object to the user.
+                var msg:String = "You submitted the following information: \r";
+                    
+                msg += "Name" + ": " + nameInput.text + "\r";
+                msg += "Street" + ": " + street.text + "\r";
+                msg += "City" + ": " + city.text + "\r";
+                msg += "State/County" + ": " + state.text + "\r";
+                msg += "Country" + ": " + country.selectedItem + "\r";
+                
+                // Display the contents of the address form to the user.
+                Alert.show(msg, "Thank you for submitting the form!");            }
+        ]]>
+    </fx:Script>
+
+    
+   <mx:FormItem label="Name">
+        <s:TextInput id="nameInput"/>
+    </mx:FormItem>
+
+    <mx:FormItem label="Street">
+        <s:TextInput id="street"/>
+    </mx:FormItem>
+
+    <mx:FormItem label="City"> 
+        <s:TextInput id="city"/>
+    </mx:FormItem>
+
+    <mx:FormItem label="State/County"> 
+        <s:TextInput id="state"/>
+    </mx:FormItem>
+
+    <mx:FormItem label="Country"> 
+        <custom:CountryComboBoxSimpleMXML id="country"/>
+    </mx:FormItem>
+    
+    <mx:Button id="submitButton"
+        label="submit"
+        click="submitButton_clickHandler(event)"/>
+</mx:Form>

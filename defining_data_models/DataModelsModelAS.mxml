@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DataModelsModelAS.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="360" height="240"
+    initialize="initializeHandler(event);">
+    
+    <fx:Script>
+        <![CDATA[
+            import mx.events.FlexEvent;
+            import mx.controls.Alert;
+            
+            // Boolean to keep track of valid the model is valid
+            [Bindable] 
+            public var modelValid:Boolean = false;
+
+            // Model
+            private var modelEmployee:Object = 
+            {
+                name: 
+                {
+                    first:"",
+                    last:""
+                },
+                department:"",
+                email:""
+            }
+                        
+            // Set up listeners for form item change events
+            // when the application starts.
+            private function initializeHandler(event:FlexEvent):void {
+                employeeName.addEventListener(Event.CHANGE, updateModel);
+                employeeDepartment.addEventListener(Event.CHANGE, updateModel);
+                employeeEmail.addEventListener(Event.CHANGE, updateModel);
+            }           
+            
+            // Gets called when a form item on the view changes.
+            // Acts like a View Helper: It inspects the view to
+            // update the model with data supplied by the user.
+            private function updateModel(event:Event):void {
+                // Split the employee's full name string into 
+                // first name and last name strings.
+                var employeeFullName:String = employeeName.text;
+                var nameSpaceIndex:uint = employeeFullName.indexOf(" ");
+                var employeeFirstName:String = employeeFullName.substring(0, nameSpaceIndex);
+                var employeeLastName:String = employeeFullName.substring(nameSpaceIndex+1);
+
+                // Store data values from the view in the model.
+                modelEmployee.name.first = employeeFirstName;
+                modelEmployee.name.last = employeeLastName;
+                modelEmployee.department = employeeDepartment.selectedItem;
+                modelEmployee.email = employeeEmail.text;
+                
+                // Do some simple validation on the model.
+                validateModel();
+            }
+            
+            // A very simple custom validation method.
+            private function validateModel():void {
+                modelValid =  
+                    modelEmployee.name.first != "" && 
+                    modelEmployee.name.last != "" &&
+                    modelEmployee.department != "" &&
+                    modelEmployee.email != "";  
+            }
+
+            // The handler for the Add employee button
+            private function addEmployee (event:MouseEvent):void {
+                // Display the data values in the model
+                var message:String = "Name: ";
+                message += modelEmployee.name.first + " " + modelEmployee.name.last + "\r";
+                message += "Department: " + modelEmployee.department + "\r";
+                message += "Email: " + modelEmployee.email;
+                
+                Alert.show(message, "New employee added!"); 
+            }
+        ]]>
+    </fx:Script>
+
+    <s:Panel title="New employee details">
+        <mx:Form>
+            <mx:FormItem label="Name:">
+                <s:TextInput id="employeeName"/>
+            </mx:FormItem>
+            <mx:FormItem label="Department:" width="100%">
+                <s:ComboBox id="employeeDepartment">
+                    <s:dataProvider>
+                        <s:ArrayList>
+                            <fx:String>Administration</fx:String>
+                            <fx:String>CEO's Office</fx:String>
+                            <fx:String>Development</fx:String>
+                            <fx:String>Finance</fx:String>
+                            <fx:String>IT</fx:String>
+                            <fx:String>Support</fx:String>
+                        </s:ArrayList>
+                    </s:dataProvider>
+                </s:ComboBox>
+            </mx:FormItem>
+            <mx:FormItem label="Email:">
+                <s:TextInput id="employeeEmail"/>
+            </mx:FormItem>
+        </mx:Form>
+        <s:controlBarContent>
+            <s:Button label="Add employee" 
+                enabled="{modelValid}"
+                click="addEmployee(event);"/>
+        </s:controlBarContent>
+    </s:Panel>
+    
+</s:Application>

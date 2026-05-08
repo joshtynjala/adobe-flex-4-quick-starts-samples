@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DataModelsModelClass.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="360" height="240"
+    xmlns:local="*">
+    
+    <fx:Script>
+        <![CDATA[
+            import mx.controls.Alert;
+            
+            // The handler for the Add employee button
+            private function addEmployee(event:MouseEvent):void {
+                // Display the data values in the model
+                var message:String = "Name: ";
+                message += modelEmployee.lastName + ", " + modelEmployee.firstName + "\r";
+                message += "Department: " + modelEmployee.departmentName + "\r";
+                message += "Email: " + modelEmployee.email;
+                
+                Alert.show(message, "New employee added!"); 
+            }
+        ]]>
+    </fx:Script>
+
+    <fx:Declarations>
+        <local:EmployeeModel id="modelEmployee"/>
+    </fx:Declarations>
+
+    <s:Panel title="New employee details">
+        <mx:Form>
+            <mx:FormItem label="Name:">
+                <s:TextInput id="employeeName" 
+                    change="{modelEmployee.name = employeeName.text;}"/>
+            </mx:FormItem>
+            <mx:FormItem label="Department:" width="100%">
+                <mx:ComboBox id="employeeDepartment"
+                    dataProvider="{modelEmployee.departments}"
+                    selectedIndex="{modelEmployee.department}" 
+                    change="{modelEmployee.department=employeeDepartment.selectedIndex;}"/>
+            </mx:FormItem>
+            <mx:FormItem label="Email:">
+                <s:TextInput id="employeeEmail" 
+                    change="{modelEmployee.email=employeeEmail.text;}"/>
+            </mx:FormItem>
+        </mx:Form>
+        <s:controlBarContent>
+            <s:Button label="Add employee" 
+                enabled="{modelEmployee.modelValid}"
+                click="addEmployee(event);"/>
+        </s:controlBarContent>
+    </s:Panel>
+    
+</s:Application>

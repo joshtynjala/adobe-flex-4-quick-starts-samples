@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EmbeddingFonts.mxml -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx">
+    <s:layout>
+        <s:HorizontalLayout paddingTop="20" horizontalAlign="center"/>
+    </s:layout>
+
+    <fx:Style>
+        @font-face {
+            font-family: Copacetix;
+            src: url("assets/copacetix.ttf");
+            unicode-range:
+                U+0020-U+0040, /* Punctuation, Numbers */
+                U+0041-U+005A, /* Upper-Case A-Z */
+                U+005B-U+0060, /* Punctuation and Symbols */
+                U+0061-U+007A, /* Lower-Case a-z */
+                U+007B-U+007E; /* Punctuation and Symbols */
+        }
+
+        .MyTextStyle { 
+            font-family: Copacetix; 
+            font-size: 24pt;    
+        }
+    </fx:Style>
+
+    <s:Label styleName="MyTextStyle" text="Embedded fonts rock!"/>
+    
+</s:Application>

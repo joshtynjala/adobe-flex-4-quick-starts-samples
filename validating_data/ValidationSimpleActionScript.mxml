@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ValidationSimpleActionScript.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="500" height="200"
+    creationComplete="creationCompleteHandler();">
+
+    <fx:Script>
+        <![CDATA[
+            import mx.validators.StringValidator;
+            import mx.validators.PhoneNumberValidator;
+            import mx.validators.EmailValidator;
+
+            private var nameValidator:StringValidator;
+            private var phoneValidator:PhoneNumberValidator;
+            private var emailValidator:EmailValidator;
+        
+            private function creationCompleteHandler():void
+            {
+                //
+                // Create validators
+                //
+                
+                // Name validator 
+                //(string must be two characters or longer)
+                nameValidator = new StringValidator();
+                nameValidator.source = nameInput;
+                nameValidator.property = "text";
+                nameValidator.minLength = 2;
+                
+                // Phone validator
+                phoneValidator = new PhoneNumberValidator();
+                phoneValidator.source = phoneInput;
+                phoneValidator.property = "text";
+                
+                // Email validator
+                emailValidator = new EmailValidator();  
+                emailValidator.source = emailInput;
+                emailValidator.property = "text";           
+            }
+        ]]>
+    </fx:Script>
+
+    <!-- 
+        User interface 
+    -->
+    <s:Panel title="Phone number validator">       
+        <mx:Form>
+            <mx:FormItem label="Name:">
+                <s:TextInput id="nameInput"/>
+            </mx:FormItem>
+            <mx:FormItem label="Phone: ">
+                <s:TextInput id="phoneInput"/>
+            </mx:FormItem>
+            <mx:FormItem label="Email: ">
+                <s:TextInput id="emailInput"/>
+            </mx:FormItem>
+        </mx:Form>
+    </s:Panel>
+
+</s:Application>

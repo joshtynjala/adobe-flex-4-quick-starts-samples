@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CursorDefaultBusy -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="400" height="160">
+	<s:layout>
+		<s:VerticalLayout paddingTop="20" horizontalAlign="center"/>
+	</s:layout>
+    <fx:Script>
+        <![CDATA[
+            import spark.components.ToggleButton;
+            import mx.managers.CursorManager;
+            import flash.events.*;
+
+			private const OFF_MESSAGE:String = "Busy Cursor ON";
+			private const ON_MESSAGE:String = "Busy Cursor OFF";
+
+            private function busyCursorButtonHandler(event:MouseEvent):void {
+                var toggleButton:ToggleButton = event.target as ToggleButton;
+                if ( toggleButton.selected ) {
+                    CursorManager.setBusyCursor();
+                    toggleButton.label = ON_MESSAGE;                
+                } else {
+                    CursorManager.removeBusyCursor();
+                    toggleButton.label = OFF_MESSAGE;               
+                }
+            }
+        ]]>
+    </fx:Script>
+
+    <s:Panel title="Default busy cursor">       
+        <s:layout>
+			<s:VerticalLayout paddingTop="20" paddingLeft="10" 
+							  paddingRight="10" gap="10" horizontalAlign="center"/>
+        </s:layout>
+        
+        <!-- Toggle button turns default busy cursor on/off. -->
+        <s:ToggleButton 
+            label="{OFF_MESSAGE}"
+            click="busyCursorButtonHandler(event);"/>
+    
+        <s:Label text="Click the button to display or hide the busy cursor."/>
+    </s:Panel>
+</s:Application>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="300" height="170">
+	<s:layout>
+		<s:VerticalLayout paddingTop="20" 
+						  horizontalAlign="center"/>
+	</s:layout>
+    <fx:Style>
+        @namespace mx "library://ns.adobe.com/flex/mx";
+
+        mx|ToolTip {
+            fontFamily: "Arial";
+            fontSize: 16;
+            fontStyle: "italic";
+            color: #FFFFFF;
+            backgroundColor: #33CC99;
+        }
+    </fx:Style>
+
+    <s:Panel title="Using ToolTips" 
+			 toolTip="Child components that do not &#13; specify a ToolTip inherit this tool tip.">
+        <mx:Form>   
+            <mx:FormItem label="Button with tooltip:">
+                <s:Button label="Roll over me!" toolTip="You can click me too!" />     
+            </mx:FormItem>
+
+            <mx:FormItem label="Button without tooltip:">
+                <s:Button label="I'm unoriginal" />        
+            </mx:FormItem>
+        </mx:Form>
+    </s:Panel> 
+
+</s:Application>

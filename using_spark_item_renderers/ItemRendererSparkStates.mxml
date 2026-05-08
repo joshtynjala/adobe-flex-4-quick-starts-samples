@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ItemRendererSparkStates.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    xmlns:s="library://ns.adobe.com/flex/spark">
+    
+    <s:Panel title="Using a Spark item renderer with view states">
+        <s:layout>
+            <s:VerticalLayout paddingLeft="10" paddingRight="10"
+                paddingTop="10" paddingBottom="10"/>
+        </s:layout>
+        
+        <s:List 
+            itemRenderer="components.SparkStateItemRenderer"> 
+            <mx:ArrayList>
+                <fx:String>Bill Smith</fx:String>
+                <fx:String>Dave Jones</fx:String>
+                <fx:String>Mary Davis</fx:String>
+                <fx:String>Debbie Cooper</fx:String>
+            </mx:ArrayList> 
+        </s:List> 
+    </s:Panel>
+</s:Application>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- StylesSetStyle.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+			   xmlns:s="library://ns.adobe.com/flex/spark" 
+			   xmlns:mx="library://ns.adobe.com/flex/mx"
+			   width="160" height="160" 
+			   creationComplete="application_creationCompleteHandler(event)"> 
+	<s:layout>
+		<s:VerticalLayout paddingTop="10"/>
+	</s:layout>
+	<fx:Script>
+		<![CDATA[
+			public function application_creationCompleteHandler(e:Event):void {
+				styleManager.getStyleDeclaration("global").setStyle("fontSize", 14);
+				styleManager.getStyleDeclaration("global").setStyle("color", "blue");
+				styleManager.getStyleDeclaration("spark.components.BorderContainer").setStyle("backgroundColor", "#ffddff");
+			}
+		]]>
+	</fx:Script>
+	
+	<s:BorderContainer width="100%" height="100%">
+		<s:layout>
+			<s:VerticalLayout gap="10" horizontalAlign="center" paddingTop="10"/>
+		</s:layout>
+		<s:Label id="myLabel"  text="Styled Text"/>
+		<s:Button id="myButton"  label="Submit"/>
+	</s:BorderContainer>
+	
+</s:Application>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- using_data_providers/DataProviderCollectionsAS.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="350" height="220"
+    creationComplete="creationCompleteHandler(event);">
+    <fx:Script>
+        <![CDATA[
+            import mx.collections.ArrayCollection;
+            import mx.events.FlexEvent;
+            
+            private var bloggersArray:Array = 
+            [
+                {label: "Andy Budd", url:"http://andybudd.com"},
+                {label: "Grant Skinner", url:"http://gskinner.com"},
+                {label: "Paul Booth", url:"http://paulbooth.com"}
+            ];
+            
+            [Bindable]
+            private var bloggersCol:ArrayCollection;
+            
+            private function creationCompleteHandler(event:FlexEvent):void {
+                bloggersCol = new ArrayCollection(bloggersArray);  
+            }
+        ]]>
+    </fx:Script>
+    <s:Panel title="Bloggers we love!" width="100%">
+		<s:layout>
+			<s:VerticalLayout/>
+		</s:layout>
+
+		<s:Button label="Add a blogger!" 
+			click="bloggersCol.addItem({label:'Pete-Barr Watson', url:'http://petebarrwatson.com/'});"/>
+
+        <s:List id="bloggersList" 
+        	width="90%" dataProvider="{bloggersCol}"/>
+
+    </s:Panel>
+</s:Application>

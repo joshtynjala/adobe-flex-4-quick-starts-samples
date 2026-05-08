@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?> 
+<!-- skinning_components/HostComponentButtonExample.mxml --> 
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    xmlns:s="library://ns.adobe.com/flex/spark"> 
+ 
+	<s:HGroup>
+		<s:Button id="myButton1" 
+			label="Default Skin"/> 	
+
+		<s:Button id="myButton2" 
+			label="Custom Skin" 
+			skinClass="HostComponentButtonSkin"/> 
+	</s:HGroup>
+ 
+</s:Application>

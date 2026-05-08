@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HandlingEventsActionScript.mxml -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="200" height="200"
+    creationComplete="creationCompleteHandler(event);">
+    <fx:Script>
+        <![CDATA[
+            import flash.events.MouseEvent;
+            import mx.events.FlexEvent;
+
+            private function creationCompleteHandler(event:FlexEvent):void {
+                // Listen for the click event on the Button control
+                myButton.addEventListener (MouseEvent.CLICK, clickHandler);
+            }
+        
+            private function clickHandler ( event:Event ):void {
+                myLabel.text = "Hello, World!";
+            }
+        ]]>
+    </fx:Script>
+    
+    <s:Panel title="My Application" width="100%">
+        <s:layout>
+			<s:VerticalLayout verticalAlign="middle" horizontalAlign="center"/>
+        </s:layout>
+
+        <s:Label id="myLabel" fontWeight="bold" fontSize="24"/>
+        <s:Button id="myButton" label="Click Me!" />
+    </s:Panel>
+</s:Application>

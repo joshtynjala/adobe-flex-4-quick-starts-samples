@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!-- working_with_tree_controls/TreeDiffNodeNames.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx">
+
+	<fx:Declarations>
+		<mx:XMLListCollection id="MailBox">
+			<fx:XMLList id="Folders">
+				<folder label="Mail">
+					<folder label="INBOX"/>
+					<folder label="Personal Folder">
+						<Pfolder label="Business"/>
+						<Pfolder label="Demo"/> 
+						<Pfolder label="Saved Mail"/> 
+					</folder>
+					<folder label="Sent"/>
+					<folder label="Trash"/>
+				</folder>
+			</fx:XMLList>    	
+		</mx:XMLListCollection>
+	</fx:Declarations>
+    
+    <mx:Tree id="tree1" 
+    	dataProvider="{MailBox}" 
+    	labelField="@label" showRoot="true" width="160"/>
+    
+</s:Application>

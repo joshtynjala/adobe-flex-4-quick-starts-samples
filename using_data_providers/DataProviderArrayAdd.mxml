@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- using_data_providers/DataProviderArrayAdd.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="350" height="220">
+    <fx:Script>
+        <![CDATA[
+            import mx.collections.*;
+        	
+            [Bindable]
+            public var bloggersArray:ArrayList = new ArrayList( 
+                ["Andy Budd", "Grant Skinner", "Paul Booth"]); 
+        ]]>
+    </fx:Script>
+    <s:Panel title="Bloggers we love!" width="100%">
+		<s:layout>
+			<s:VerticalLayout/>
+		</s:layout>
+        <s:List id="bloggersList" width="90%" 
+            dataProvider="{bloggersArray}"/>      
+		<s:Button label="Add a blogger!" 
+				click="bloggersArray.addItem('Pete-Barr Watson');"/>
+    </s:Panel>
+</s:Application>

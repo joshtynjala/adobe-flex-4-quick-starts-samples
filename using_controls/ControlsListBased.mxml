@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ControlsListBased.mxml -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="460" height="360">
+
+    <s:layout>
+        <s:HorizontalLayout paddingTop="20"/>
+    </s:layout>
+
+    <fx:Script>
+        <![CDATA[
+            import flash.events.MouseEvent;
+            import mx.controls.Alert;
+            import mx.collections.ArrayCollection;
+            
+            private const NL:String = "\r";
+
+            // A data provider created by using ActionScript
+            [Bindable]
+            private var subscriptions:ArrayCollection = 
+                new ArrayCollection 
+                (
+                    [
+                        {data:0, label:"Print"},
+                        {data:1, label:"Website"},
+                        {data:2, label:"RSS (text)"},
+                        {data:3, label:"Podcast"} 
+                    ]
+                ); 
+
+            private function submitButtonClickHandler(event:MouseEvent):void
+            {
+                var userDetails:String = "You submitted the following details:" + NL + NL;
+                userDetails += "Name: " + userName.text + NL;
+                userDetails += "Email: " + userEmail.text + NL;
+                userDetails += "Site rating: " + userRating.selectedItem.label + NL + NL;
+                userDetails += "Subscriptions:";
+                
+                var selectedSubscriptionItems:Array = userSubscriptions.selectedItems;
+                for ( var i:String in selectedSubscriptionItems)
+                {
+                    // Display the selected subscriptions, separated by commas
+                    userDetails += selectedSubscriptionItems[i].label + ", ";
+                }
+                // Remove the last comma and space from the string we're displaying
+                userDetails = userDetails.substring(0, userDetails.length-2);               
+                
+                Alert.show ( userDetails ); 
+            }
+            
+        ]]>
+    </fx:Script>
+    
+    <s:Panel title="Feedback form" width="99%">
+        <s:layout>
+            <s:VerticalLayout paddingLeft="10" paddingRight="10"
+                    paddingTop="10" paddingBottom="10"/>
+        </s:layout>
+		<s:controlBarContent>
+			<mx:Spacer width="100%"/>
+			<s:Button 
+				id="submitButton" label="Submit" 
+				click="submitButtonClickHandler(event);"/>
+			<mx:Spacer width="100%"/>
+		</s:controlBarContent>
+		
+        <s:Label text="Thank you for giving us feedback:" 
+            width="100%" fontWeight="bold"/>          
+        <mx:Form width="100%">
+            <mx:FormItem label="Name:" width="100%">
+                <s:TextInput id="userName" />
+            </mx:FormItem>
+            <mx:FormItem label="Email:" width="100%">
+                <s:TextInput id="userEmail" />
+            </mx:FormItem>
+            <mx:FormItem label="Site rating:" width="100%">
+				<s:ComboBox id="userRating" width="100%" selectedIndex="0">
+					<!-- An inline data provider -->
+					<s:ArrayList id="ratingList">
+						<fx:Object data="0" label="Zero" />
+						<fx:Object data="1" label="One" />
+						<fx:Object data="2" label="Two" />
+						<fx:Object data="3" label="Three" />
+						<fx:Object data="4" label="Four" />
+					</s:ArrayList>
+				</s:ComboBox>        
+            </mx:FormItem>
+            <mx:FormItem label="Subscriptions:" width="100%">
+                <mx:List 
+                    id="userSubscriptions" rowCount="3"
+                    allowMultipleSelection="true" width="100%"
+                    dataProvider="{subscriptions}"/>
+            </mx:FormItem>
+        </mx:Form>
+    
+    </s:Panel>
+</s:Application>

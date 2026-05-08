@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ValidationSimpleMXML.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="500" height="200">
+
+    <fx:Declarations>    
+        <!-- Validators -->
+
+        <!-- Name must be longer than 2 characters long -->
+        <mx:StringValidator id="nameValidator"
+            source="{nameInput}" 
+            property="text" minLength="2"/>
+
+        <!-- Validate phone number -->
+        <mx:PhoneNumberValidator id="phoneValidator"
+            source="{phoneInput}" property="text"/>
+
+        <!-- Validate email -->
+        <mx:EmailValidator id="emailValidator"
+            source="{emailInput}" property="text"/>
+    </fx:Declarations>
+
+    <!-- User interface -->
+    <s:Panel title="Phone number validator">       
+        <mx:Form>
+            <mx:FormItem label="Name:">
+                <s:TextInput id="nameInput"/>
+            </mx:FormItem>
+            <mx:FormItem label="Phone: ">
+                <s:TextInput id="phoneInput"/>
+            </mx:FormItem>
+            <mx:FormItem label="Email: ">
+                <s:TextInput id="emailInput"/>
+            </mx:FormItem>
+        </mx:Form>
+    </s:Panel>
+
+</s:Application>

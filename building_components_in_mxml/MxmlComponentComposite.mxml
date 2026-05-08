@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MxmlComponentComposite.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    xmlns:custom="components.*"
+    width="400" height="290">
+    <s:Panel title="Composite component">
+        <s:layout>
+            <s:VerticalLayout paddingLeft="10" paddingRight="10"
+                    paddingTop="10" paddingBottom="10"/>
+        </s:layout>
+        <custom:AddressForm/>
+    </s:Panel>
+</s:Application>

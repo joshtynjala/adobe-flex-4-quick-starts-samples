@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DragAndDropDragInitiatorEvents.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="500" height="160">
+    
+    <fx:Script>
+        <![CDATA[
+            import mx.managers.DragManager;
+            import mx.core.DragSource;
+            
+            // Embed the various Euro coin images. Images originally 
+            // from Wikipedia (http://en.wikipedia.org/wiki/Euro_coins)
+            [Embed("assets/1c.png")]
+            [Bindable]
+            public var OneCent:Class;
+            
+            [Embed("assets/2c.png")]
+            [Bindable]
+            public var TwoCents:Class;
+            
+            [Embed("assets/5c.png")]
+            [Bindable]
+            public var FiveCents:Class;
+            
+            [Embed("assets/10c.png")]
+            [Bindable]
+            public var TenCents:Class;
+
+            private function dragIt(event:MouseEvent, value:uint):void {
+                // Get the drag initiator component from the event object.
+                var dragInitiator:Image = event.currentTarget as Image;
+    
+                // Create a DragSource object.
+                var dragSource:DragSource = new DragSource();
+    
+                // Add the data to the object.
+                dragSource.addData(value, 'value');
+    
+                // Create a copy of the coin image to use as a drag proxy.
+                var dragProxy:Image = new Image();
+                dragProxy.source = event.currentTarget.source;
+    
+                // Call the DragManager doDrag() method to start the drag. 
+                // For information on this method, see 
+                // the "Initiating the drag" section.
+                DragManager.doDrag(dragInitiator, dragSource, event, dragProxy);
+            }
+        ]]>
+    </fx:Script>
+    
+    <s:BorderContainer>
+        <s:layout>
+            <s:HorizontalLayout 
+                paddingTop="5" paddingBottom="5"
+                paddingLeft="5" paddingRight="5"/>
+        </s:layout>
+        <mx:Image 
+            id="oneCent" source="{OneCent}"
+            mouseMove="dragIt(event, 1);"/>
+        <mx:Image 
+            id="twoCents" source="{TwoCents}"
+            mouseMove="dragIt(event, 2);"/>
+        <mx:Image 
+            id="fiveCents" source="{FiveCents}"
+            mouseMove="dragIt(event, 5);"/>
+        <mx:Image 
+            id="tenCents" source="{TenCents}"
+            mouseMove="dragIt(event, 10);"/>      
+    </s:BorderContainer>
+    
+</s:Application>

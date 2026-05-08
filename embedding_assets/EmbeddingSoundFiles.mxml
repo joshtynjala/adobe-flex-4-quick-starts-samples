@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- EmbeddingSoundFiles.mxml -->
+<s:Application 
+    xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="400" height="120">
+    <s:layout>
+        <s:VerticalLayout paddingTop="20" gap="20" horizontalAlign="center"/>
+    </s:layout>
+
+    <fx:Script>
+        <![CDATA[
+            import mx.core.SoundAsset;
+            import flash.media.*;
+
+            [Embed(source="assets/pie-yan-knee.mp3")]
+            [Bindable]
+            public var Song:Class;
+
+            public var mySong:SoundAsset = new Song() as SoundAsset;
+            public var channel:SoundChannel;
+            
+            public function playSound():void {
+                // Make sure we don't get multiple songs playing at the same time
+                stopSound();
+                
+                // Play the song on the channel
+                channel = mySong.play();
+            }
+            
+            public function stopSound():void {
+                // Stop the channel, but only if it exists
+                if ( channel != null ) channel.stop();
+            }
+        ]]>
+    </fx:Script>
+    
+    <s:HGroup>
+        <s:Button label="play" click="playSound();"/>
+        <s:Button label="stop" click="stopSound();"/>      
+    </s:HGroup>
+
+	
+	<s:RichEditableText width="368" focusEnabled="false" editable="false">
+		<s:textFlow><s:TextFlow><s:p>
+			<s:a href="http://derekaudette.ottawaarts.com/music.php">
+				Pie-Yan-Knee Written and Performed by: Derek R. Audette (c) 2004 
+				(Creative Commons Attribution License)
+			</s:a>	
+		</s:p></s:TextFlow></s:textFlow>
+	</s:RichEditableText>
+</s:Application>

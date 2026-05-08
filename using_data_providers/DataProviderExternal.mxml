@@ -1,0 +1,69 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- using_data_providers/DataProviderExternal.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="350" height="220"
+    creationComplete="bloggerService.send();">
+
+    <!-- Service to load in XML -->
+    <fx:Declarations>
+        <mx:HTTPService id="bloggerService" 
+            url="bloggers.xml"
+            invoke="bsInvokeHandler(event);"
+            result="bsResultHandler(event);"
+            fault="bsFaultHandler(event);"/>
+    </fx:Declarations>  
+
+    <fx:Script>
+        <![CDATA[
+            import mx.managers.CursorManager;
+            import adobe.utils.CustomActions;
+            import mx.rpc.events.InvokeEvent;
+            import mx.controls.Alert;
+            import mx.rpc.events.FaultEvent;
+            import mx.rpc.events.ResultEvent;
+            import mx.collections.ArrayCollection;
+            
+            [Bindable]
+            private var bloggersCol:ArrayCollection;
+            
+            /* Gets called when HTTPService is invoked to
+               request the XML. */
+            private function bsInvokeHandler(event:InvokeEvent):void {
+                /* Display the busy cursor. */
+                CursorManager.setBusyCursor();
+            }
+            
+            /* Gets called when the XML is successfully loaded. */
+            private function bsResultHandler(event:ResultEvent):void {
+                /* Save a reference to the list of bloggers. */
+                bloggersCol = event.result.bloggers.blogger;
+                
+                /* Hide the busy cursor. */
+                CursorManager.removeBusyCursor();
+            }
+            
+            private function bsFaultHandler(event:FaultEvent):void {
+                /* There was an error in loading the XML. */
+                Alert.show ( event.fault.message ); 
+                
+                /* Hide the busy cursor. */
+                CursorManager.removeBusyCursor();
+            }
+        ]]>
+    </fx:Script>
+    
+    <s:Panel title="Bloggers we love!" width="100%">
+		<s:layout>
+			<s:VerticalLayout/>
+		</s:layout>
+        <s:List id="bloggersList" 
+        	width="90%" dataProvider="{bloggersCol}"
+            labelField="name"/>
+
+		<s:Button label="Add a blogger!" 
+			click="bloggersCol.addItem({name:'Pete-Barr Watson', url:'http://petebarrwatson.com/'});"/>
+
+    </s:Panel>
+</s:Application>

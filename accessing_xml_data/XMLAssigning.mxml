@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- XMLAssigning.mxml -->
+<s:Application xmlns:fx="http://ns.adobe.com/mxml/2009" 
+    xmlns:s="library://ns.adobe.com/flex/spark" 
+    xmlns:mx="library://ns.adobe.com/flex/mx" 
+    width="500" height="470"
+    creationComplete="myDataGrid.selectedIndex=0;">
+
+    <fx:Script>
+        <![CDATA[       
+            // Model: XML structure describing 
+            // some of the books in my collection.  
+            [Bindable]
+            private var myBooks:XML = 
+                <books>
+                    <book ISBN="1590595181">
+                        <title>Foundation ActionScript Animation: Making Things Move</title>
+                        <author>Keith Peters</author>
+                        <amazonUrl>http://tinyurl.com/npuxt</amazonUrl>
+                    </book>
+                    <book ISBN="1582346194">
+                        <title>Send in the Idiots: Stories from the Other Side of Autism</title>
+                        <author>Kamran Nazeer</author>
+                        <amazonUrl>http://tinyurl.com/lo5ts</amazonUrl>
+                    </book>
+                </books>
+        ]]>
+    </fx:Script>
+    
+    <fx:Declarations>
+        <!-- Keep track of the currently selected book -->
+        <fx:Number id="selectedBookIndex">{myDataGrid.selectedIndex}</fx:Number>
+    </fx:Declarations>
+    
+    <!-- User interface -->
+    <s:Panel title="Assigning XML data">
+        <s:layout>
+            <s:VerticalLayout paddingLeft="10" paddingRight="10"
+                paddingTop="10" paddingBottom="10"/>
+        </s:layout>
+        <!-- Master view: Display all books -->
+        <mx:DataGrid id="myDataGrid" dataProvider="{myBooks.book}">
+            <mx:columns>
+                <mx:DataGridColumn dataField="@ISBN" headerText="ISBN" width="85"/>
+                <mx:DataGridColumn dataField="title" headerText="Title"/>
+                <mx:DataGridColumn dataField="author" headerText="Author"/>
+                <mx:DataGridColumn dataField="amazonUrl" headerText="Web site">
+                    <mx:itemRenderer>
+                        <fx:Component>
+                            <mx:LinkButton
+                                label="Visit"
+                                click="navigateToURL(new URLRequest(data.amazonUrl), 'blank');"/>
+                        </fx:Component>
+                    </mx:itemRenderer>                      
+                </mx:DataGridColumn>
+            </mx:columns>
+        </mx:DataGrid>
+        
+        <!-- Detail view: Display currently selected book for editing -->
+        <mx:Form width="100%" autoLayout="false">
+            <mx:FormHeading label="Edit book details"/>
+            <mx:FormItem label="ISBN:" width="100%">
+                <s:TextInput id="isbnInput" 
+                    width="100%"
+                    text="{myBooks.book[selectedBookIndex].@ISBN}"
+                    change="{myBooks.book[selectedBookIndex].@ISBN = isbnInput.text}"/>
+            </mx:FormItem>
+            <mx:FormItem label="Title:" width="100%">
+                <s:TextInput id="titleInput" 
+                    width="100%"
+                    text="{myBooks.book[selectedBookIndex].title}"
+                    change="{myBooks.book[selectedBookIndex].title = titleInput.text}"/>
+            </mx:FormItem>
+            <mx:FormItem label="Author:" width="100%">
+                <s:TextInput id="authorInput"
+                    width="100%"
+                    text="{myBooks.book[selectedBookIndex].author}"
+                    change="{myBooks.book[selectedBookIndex].author = authorInput.text}"/>
+            </mx:FormItem>
+            <mx:FormItem label="Amazon Url" width="100%">
+                <s:TextInput id="amazonUrlInput"
+                    width="100%"
+                    text="{myBooks.book[selectedBookIndex].amazonUrl}"
+                    change="{myBooks.book[selectedBookIndex].amazonUrl = amazonUrlInput.text}"/>
+            </mx:FormItem>      
+        </mx:Form>
+    </s:Panel>
+</s:Application>
